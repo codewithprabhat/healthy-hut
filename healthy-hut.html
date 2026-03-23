@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Hut — From Fat to Fit, Without Losing Taste</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --max-w: 1200px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 50px;
+}
+
+/* ====== LIGHT THEME (warm cream, sage green, terracotta) ====== */
+[data-theme="light"] {
+  --bg-primary: #faf8f4;
+  --bg-secondary: #f2efe8;
+  --bg-card: #ffffff;
+  --bg-elevated: #f7f5f0;
+  --bg-nav: rgba(250, 248, 244, 0.88);
+  --text-primary: #1a1a1a;
+  --text-secondary: #5c5a56;
+  --text-muted: #908e88;
+  --accent: #4a7c59;
+  --accent-light: #3d6b4c;
+  --accent-glow: rgba(74, 124, 89, 0.1);
+  --accent-secondary: #c67a3c;
+  --white: #ffffff;
+  --border: rgba(0,0,0,0.07);
+  --border-light: rgba(0,0,0,0.12);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.1);
+  --hero-glow: rgba(74, 124, 89, 0.06);
+  --star-color: #e8a838;
+  --gradient-accent: linear-gradient(135deg, #4a7c59, #7aad6a);
+  --gradient-cta: linear-gradient(135deg, #4a7c59, #5a9a6a);
+  --gradient-divider: linear-gradient(90deg, #4a7c59, #c67a3c);
+  --card-hover-border: rgba(74,124,89,0.25);
+  --toggle-bg: #e8e5de;
+  --toggle-knob: #ffffff;
+  --overlay-from: rgba(250,248,244,0.4);
+  --price-color: #4a7c59;
+}
+
+/* ====== DARK THEME (deep indigo, vibrant purple) ====== */
+[data-theme="dark"] {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #0f1428;
+  --bg-card: #141a2e;
+  --bg-elevated: #1a2140;
+  --bg-nav: rgba(10, 14, 26, 0.88);
+  --text-primary: #f0f2f8;
+  --text-secondary: #8b92a8;
+  --text-muted: #5a6180;
+  --accent: #6c5ce7;
+  --accent-light: #a29bfe;
+  --accent-glow: rgba(108, 92, 231, 0.15);
+  --accent-secondary: #00cec9;
+  --white: #ffffff;
+  --border: rgba(255,255,255,0.06);
+  --border-light: rgba(255,255,255,0.1);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --hero-glow: rgba(108,92,231,0.08);
+  --star-color: #f4c542;
+  --gradient-accent: linear-gradient(135deg, #a29bfe, #00cec9);
+  --gradient-cta: linear-gradient(135deg, #6c5ce7, #7c6cf0);
+  --gradient-divider: linear-gradient(90deg, #6c5ce7, #00cec9);
+  --card-hover-border: rgba(108,92,231,0.25);
+  --toggle-bg: #1a2140;
+  --toggle-knob: #a29bfe;
+  --overlay-from: rgba(10,14,26,0.5);
+  --price-color: #a29bfe;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.5s ease, color 0.4s ease;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 2rem; height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg-nav);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.4s, border 0.4s;
+}
+.nav-logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+.nav-logo-icon {
+  width: 38px; height: 38px;
+  background: var(--gradient-cta);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.35rem; font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  transition: color 0.4s;
+}
+.nav-center { display: flex; gap: 2.5rem; list-style: none; }
+.nav-center a {
+  text-decoration: none; color: var(--text-secondary);
+  font-size: 0.9rem; font-weight: 500;
+  letter-spacing: 0.03em; transition: var(--transition);
+  position: relative;
+}
+.nav-center a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: var(--accent);
+  transition: var(--transition);
+}
+.nav-center a:hover { color: var(--text-primary); }
+.nav-center a:hover::after { width: 100%; }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.nav-phone {
+  display: flex; align-items: center; gap: 0.5rem;
+  text-decoration: none; color: var(--accent-light);
+  font-size: 0.88rem; font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
+}
+.nav-phone:hover { background: var(--accent-glow); border-color: var(--accent); }
+.nav-phone svg { width: 15px; height: 15px; }
+
+/* Theme Toggle */
+.theme-toggle {
+  width: 58px; height: 30px;
+  border-radius: 15px;
+  background: var(--toggle-bg);
+  border: 1px solid var(--border-light);
+  cursor: pointer; position: relative;
+  transition: background 0.4s, border 0.4s;
+  flex-shrink: 0;
+}
+.theme-toggle-knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--toggle-knob);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.18);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  user-select: none;
+}
+[data-theme="dark"] .theme-toggle-knob { transform: translateX(28px); }
+.theme-toggle:hover { border-color: var(--accent); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--text-primary);
+  transition: var(--transition); border-radius: 2px;
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  padding: 10rem 2rem 5rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 1.2rem;
+  background: var(--accent-glow);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--accent); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 1.8rem;
+  animation: fadeInUp 0.6s ease both;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 800px; margin: 0 auto 1.2rem;
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+.hero h1 .highlight {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  color: var(--text-secondary);
+  font-size: 1.15rem; max-width: 550px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300; line-height: 1.7;
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  background: var(--gradient-cta);
+  color: #fff; text-decoration: none;
+  border-radius: var(--radius-pill);
+  font-weight: 600; font-size: 0.95rem;
+  border: none; cursor: pointer;
+  transition: var(--transition);
+  animation: fadeInUp 0.6s ease 0.3s both;
+  box-shadow: var(--shadow-md);
+}
+.hero-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.food-gallery {
+  display: flex; gap: 1rem;
+  justify-content: center; align-items: center;
+  margin-top: 4rem; padding: 0 1rem;
+  animation: fadeInUp 0.8s ease 0.4s both;
+  flex-wrap: wrap;
+}
+.food-card {
+  width: 180px; height: 220px;
+  border-radius: var(--radius); overflow: hidden;
+  position: relative; transition: var(--transition);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+.food-card:nth-child(even) { transform: translateY(-20px); }
+.food-card:hover { transform: scale(1.05); border-color: var(--border-light); box-shadow: var(--shadow-md); }
+.food-card:nth-child(even):hover { transform: translateY(-20px) scale(1.05); }
+.food-card img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); display: block; }
+.food-card:hover img { transform: scale(1.1); }
+.food-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.45), transparent 60%);
+  pointer-events: none;
+}
+.food-card-label {
+  position: absolute; bottom: 12px; left: 12px; right: 12px;
+  color: #fff; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.03em; z-index: 2;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+/* ==================== SECTIONS ==================== */
+section { padding: 6rem 2rem; }
+.section-container { max-width: var(--max-w); margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-icon {
+  width: 48px; height: 48px; margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-glow);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1.3rem;
+}
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; letter-spacing: -0.02em;
+  margin-bottom: 0.8rem;
+}
+.section-header p { color: var(--text-secondary); font-size: 1rem; max-width: 500px; margin: 0 auto; font-weight: 300; }
+.section-divider {
+  width: 50px; height: 3px;
+  background: var(--gradient-divider);
+  margin: 1rem auto 0; border-radius: 3px;
+}
+
+/* ==================== MENU ==================== */
+.menu-section { background: var(--bg-secondary); transition: background 0.5s; }
+.menu-tabs { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 3rem; }
+.menu-tab {
+  padding: 0.7rem 2rem; background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body); font-size: 0.9rem;
+  font-weight: 500; cursor: pointer; transition: var(--transition);
+}
+.menu-tab.active, .menu-tab:hover {
+  background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.menu-grid { display: none; grid-template-columns: 1fr 1fr; gap: 0.75rem 3rem; }
+.menu-grid.active { display: grid; }
+.menu-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px; transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+.menu-item:hover {
+  border-color: var(--card-hover-border);
+  background: var(--bg-elevated);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-md);
+}
+.menu-item-img {
+  width: 56px; height: 56px;
+  border-radius: var(--radius-sm); overflow: hidden;
+  flex-shrink: 0; background: var(--bg-elevated);
+}
+.menu-item-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.menu-item-info { flex: 1; min-width: 0; }
+.menu-item-name { font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.15rem; }
+.menu-item-desc { font-size: 0.78rem; color: var(--text-muted); }
+.menu-item-price {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.1rem; color: var(--price-color);
+  white-space: nowrap;
+}
+.menu-cta-wrap { text-align: center; margin-top: 3rem; }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  border: 1.5px solid var(--accent); color: var(--accent);
+  background: transparent; border-radius: var(--radius-pill);
+  font-family: var(--font-body); font-size: 0.9rem;
+  font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: var(--transition);
+}
+.btn-outline:hover { background: var(--accent); color: #fff; }
+
+/* ==================== CULTURE ==================== */
+.culture-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 200px 200px;
+  gap: 1rem; margin-bottom: 4rem;
+}
+.culture-img {
+  border-radius: var(--radius); overflow: hidden;
+  position: relative; border: 1px solid var(--border);
+  background: var(--bg-card); box-shadow: var(--shadow-sm);
+}
+.culture-img:first-child { grid-row: 1 / 3; }
+.culture-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; display: block; }
+.culture-img:hover img { transform: scale(1.08); }
+.culture-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--overlay-from), transparent 50%);
+  pointer-events: none;
+}
+.vision-block {
+  max-width: 800px; margin: 0 auto;
+  text-align: center; padding: 3rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px; position: relative;
+  box-shadow: var(--shadow-md);
+  transition: background 0.4s, border 0.4s;
+}
+.vision-block::before {
+  content: ''; position: absolute; inset: -1px;
+  border-radius: 20px; padding: 1px;
+  background: linear-gradient(135deg, var(--accent-glow), transparent, var(--accent-glow));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+.vision-label {
+  font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--accent); margin-bottom: 1rem;
+}
+.vision-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 600;
+  margin-bottom: 1.2rem; line-height: 1.3;
+}
+.vision-block p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+
+/* ==================== REVIEWS ==================== */
+.reviews-section { background: var(--bg-secondary); transition: background 0.5s; }
+.reviews-track-wrapper { overflow: hidden; }
+.reviews-track { display: flex; gap: 1.5rem; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+.review-card {
+  min-width: calc(33.333% - 1rem);
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2rem;
+  display: flex; flex-direction: column; gap: 1.2rem;
+  transition: var(--transition); box-shadow: var(--shadow-sm);
+}
+.review-card:hover { border-color: var(--card-hover-border); box-shadow: var(--shadow-md); }
+.review-stars { display: flex; gap: 0.2rem; color: var(--star-color); font-size: 0.9rem; }
+.review-text {
+  font-size: 0.92rem; color: var(--text-secondary);
+  line-height: 1.7; font-weight: 300;
+  font-style: italic; flex: 1;
+}
+.review-author { display: flex; align-items: center; gap: 0.8rem; }
+.review-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--border-light);
+  background: var(--bg-elevated);
+}
+.review-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.review-name { font-weight: 600; font-size: 0.9rem; }
+.review-role { font-size: 0.78rem; color: var(--text-muted); }
+.review-nav { display: flex; justify-content: center; gap: 0.75rem; margin-top: 2.5rem; }
+.review-nav button {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text-secondary); font-size: 1.1rem;
+  cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.review-nav button:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.review-dots { display: flex; align-items: center; gap: 0.4rem; }
+.review-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--text-muted); border: none;
+  cursor: pointer; transition: var(--transition); padding: 0;
+}
+.review-dot.active { background: var(--accent); width: 24px; border-radius: 4px; }
+
+/* ==================== FOOTER ==================== */
+.footer {
+  padding: 4rem 2rem 2rem;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  transition: background 0.5s;
+}
+.footer-grid {
+  max-width: var(--max-w); margin: 0 auto;
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem; padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.footer-brand-desc { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; margin-top: 0.8rem; max-width: 280px; }
+.footer h4 {
+  font-size: 0.82rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--text-secondary); margin-bottom: 1.2rem;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: var(--transition); }
+.footer-links a:hover { color: var(--accent); }
+.footer-social { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
+.footer-social a {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); text-decoration: none;
+  font-size: 0.85rem; transition: var(--transition);
+}
+.footer-social a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.footer-bottom {
+  max-width: var(--max-w); margin: 1.5rem auto 0;
+  display: flex; justify-content: space-between;
+  align-items: center; font-size: 0.8rem; color: var(--text-muted);
+}
+.footer-bottom a { color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+.footer-bottom a:hover { color: var(--accent); }
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ==================== MOBILE ==================== */
+.mobile-nav {
+  display: none; position: fixed;
+  top: 72px; left: 0; right: 0; bottom: 0;
+  background: var(--bg-primary); opacity: 0.98;
+  backdrop-filter: blur(20px); z-index: 999;
+  padding: 2rem; flex-direction: column;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  color: var(--text-primary); text-decoration: none;
+  font-size: 1.15rem; font-weight: 500;
+  padding: 1rem 0; border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.mobile-nav a:hover { color: var(--accent); }
+
+@media (max-width: 1024px) { .review-card { min-width: calc(50% - 0.75rem); } }
+@media (max-width: 768px) {
+  .nav-center, .nav-phone { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 8rem 1.5rem 3rem; }
+  .food-gallery { gap: 0.6rem; }
+  .food-card { width: 130px; height: 160px; border-radius: 12px; }
+  .food-card:nth-child(even) { transform: translateY(-10px); }
+  .menu-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+  .culture-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 180px 180px; }
+  .culture-img:first-child { grid-row: auto; }
+  .review-card { min-width: 100%; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  section { padding: 4rem 1.5rem; }
+}
+@media (max-width: 480px) {
+  .food-card { width: 100px; height: 130px; }
+  .menu-tabs { flex-wrap: wrap; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🌿</div>
+    <span class="nav-logo-text">Healthy Hut</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#culture">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-toggle" id="themeToggle" title="Switch theme" role="button" tabindex="0">
+      <div class="theme-toggle-knob" id="toggleKnob">☀️</div>
+    </div>
+    <a href="tel:8074502420" class="nav-phone">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      807-450-2420
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#hero" onclick="closeMobile()">Home</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#culture" onclick="closeMobile()">About</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#footer" onclick="closeMobile()">Contact</a>
+  <a href="tel:8074502420" onclick="closeMobile()">📞 807-450-2420</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge"><span>🌱</span> FROM FAT TO FIT</div>
+  <h1>Dive Into <span class="highlight">Delicious</span> Healthy Meals</h1>
+  <p>Nutritious food that tastes extraordinary. We believe healthy eating should never mean compromising on flavour.</p>
+  <a href="#menu" class="hero-cta">Explore Our Menu ↓</a>
+  <div class="food-gallery" id="heroGallery"></div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-icon">🍽️</div>
+      <h2>Our Special Menu</h2>
+      <p>Curated meals crafted by our nutritionists and chefs to fuel your body right</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-tab="breakfast">☀️ Breakfast</button>
+      <button class="menu-tab" data-tab="dinner">🌙 Dinner</button>
+    </div>
+    <div class="menu-grid active" id="breakfast"></div>
+    <div class="menu-grid" id="dinner"></div>
+    <div class="menu-cta-wrap reveal">
+      <a href="tel:8074502420" class="btn-outline">📞 Book a Table</a>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section class="culture-section" id="culture">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-icon">✨</div>
+      <h2>Our Culture</h2>
+      <p>Where health meets heart — a glimpse into how we craft every meal</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="culture-gallery reveal" id="cultureGallery"></div>
+    <div class="vision-block reveal">
+      <div class="vision-label">Our Vision</div>
+      <h3>Health Should Never Come With a Heavy Price Tag</h3>
+      <p>At Healthy Hut, we believe that nutritious, wholesome food should be accessible to everyone — not just the privileged few. Our mission is to break the myth that eating healthy has to be expensive or tasteless. We source locally, cook with love, and price with fairness. Every meal we serve is designed to nourish your body, delight your taste buds, and respect your wallet. Because the journey from fat to fit should be joyful, delicious, and affordable for all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-icon">💬</div>
+      <h2>What People Say</h2>
+      <p>Real stories from our community of health-conscious food lovers</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="reviews-track-wrapper reveal">
+      <div class="reviews-track" id="reviewsTrack"></div>
+    </div>
+    <div class="review-nav">
+      <button id="prevBtn" aria-label="Previous">←</button>
+      <div class="review-dots" id="reviewDots"></div>
+      <button id="nextBtn" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer">
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="nav-logo"><div class="nav-logo-icon">🌿</div><span class="nav-logo-text">Healthy Hut</span></a>
+      <p class="footer-brand-desc">From fat to fit, without losing taste. Nutritious meals crafted with love, priced with fairness.</p>
+      <div class="footer-social" style="margin-top:1.2rem">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#culture">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Menu</h4>
+      <ul class="footer-links">
+        <li><a href="#menu">Breakfast</a></li>
+        <li><a href="#menu">Dinner</a></li>
+        <li><a href="#menu">Specials</a></li>
+        <li><a href="#menu">Beverages</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="tel:8074502420">📞 807-450-2420</a></li>
+        <li><a href="mailto:hello@healthyhut.in">✉️ hello@healthyhut.in</a></li>
+        <li><a href="#">📍 Bhubaneswar, Odisha</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Healthy Hut. All rights reserved.</span>
+    <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+// ===== IMAGES (Pexels — loads when opened in browser) =====
+const IMG = {
+  hero: [
+    { src: "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop", label: "Fresh Bowl" },
+    { src: "https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop", label: "Quinoa Salad" },
+    { src: "https://images.pexels.com/photos/1546039/pexels-photo-1546039.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop", label: "Green Plate" },
+    { src: "https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop", label: "Berry Bliss" },
+    { src: "https://images.pexels.com/photos/1580466/pexels-photo-1580466.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop", label: "Grilled Veggies" },
+    { src: "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400&h=500&fit=crop", label: "Avocado Love" }
+  ],
+  culture: [
+    "https://images.pexels.com/photos/3184183/pexels-photo-3184183.jpeg?auto=compress&cs=tinysrgb&w=500&h=700&fit=crop",
+    "https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&cs=tinysrgb&w=500&h=400&fit=crop",
+    "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=500&h=400&fit=crop",
+    "https://images.pexels.com/photos/566566/pexels-photo-566566.jpeg?auto=compress&cs=tinysrgb&w=500&h=400&fit=crop",
+    "https://images.pexels.com/photos/1640770/pexels-photo-1640770.jpeg?auto=compress&cs=tinysrgb&w=500&h=400&fit=crop",
+    "https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=500&h=400&fit=crop",
+    "https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=500&h=400&fit=crop"
+  ],
+  menu: [
+    "https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1580466/pexels-photo-1580466.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/842571/pexels-photo-842571.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1546039/pexels-photo-1546039.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/566566/pexels-photo-566566.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1435904/pexels-photo-1435904.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1640770/pexels-photo-1640770.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop",
+    "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop"
+  ],
+  avatars: [
+    "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+    "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+    "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+    "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+    "https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop",
+    "https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop"
+  ]
+};
+
+// ===== BUILD HERO =====
+const hg = document.getElementById('heroGallery');
+IMG.hero.forEach(i => {
+  hg.innerHTML += `<div class="food-card"><img src="${i.src}" alt="${i.label}" loading="lazy"><div class="food-card-overlay"></div><div class="food-card-label">${i.label}</div></div>`;
+});
+
+// ===== BUILD MENU =====
+const bItems = [
+  { n: "Açaí Power Bowl", d: "Açaí, banana, granola, chia seeds", p: "₹180" },
+  { n: "Avocado Toast", d: "Multigrain bread, avocado, poached egg", p: "₹160" },
+  { n: "Berry Smoothie Bowl", d: "Mixed berries, almond milk, flaxseed", p: "₹150" },
+  { n: "Oat Pancakes", d: "Oat flour, honey, fresh fruits", p: "₹140" },
+  { n: "Green Goddess Salad", d: "Kale, spinach, cucumber, tahini", p: "₹170" },
+  { n: "Egg White Omelette", d: "Bell pepper, mushroom, herbs", p: "₹130" },
+  { n: "Protein Muesli", d: "Greek yogurt, nuts, seeds, honey", p: "₹120" },
+  { n: "Banana Nut Wrap", d: "Whole wheat wrap, peanut butter, banana", p: "₹110" }
+];
+const dItems = [
+  { n: "Grilled Chicken Bowl", d: "Herb chicken, quinoa, roasted veggies", p: "₹280" },
+  { n: "Baked Salmon Plate", d: "Salmon, asparagus, sweet potato mash", p: "₹350" },
+  { n: "Lentil Curry Bowl", d: "Red lentils, brown rice, raita", p: "₹200" },
+  { n: "Paneer Tikka Wrap", d: "Grilled paneer, mint chutney, veggies", p: "₹220" },
+  { n: "Stir-Fry Veggie Plate", d: "Broccoli, tofu, sesame, brown rice", p: "₹190" },
+  { n: "Chicken Soup Bowl", d: "Clear broth, veggies, whole wheat bread", p: "₹180" },
+  { n: "Mediterranean Bowl", d: "Hummus, falafel, tabbouleh, pita", p: "₹260" },
+  { n: "Millet Khichdi", d: "Foxtail millet, moong dal, ghee, pickle", p: "₹150" }
+];
+function bm(items, cid, off) {
+  const c = document.getElementById(cid);
+  items.forEach((it, i) => {
+    c.innerHTML += `<div class="menu-item"><div class="menu-item-img"><img src="${IMG.menu[off+i]}" alt="${it.n}" loading="lazy"></div><div class="menu-item-info"><div class="menu-item-name">${it.n}</div><div class="menu-item-desc">${it.d}</div></div><div class="menu-item-price">${it.p}</div></div>`;
+  });
+}
+bm(bItems, 'breakfast', 0);
+bm(dItems, 'dinner', 8);
+
+// ===== BUILD CULTURE =====
+const cg = document.getElementById('cultureGallery');
+IMG.culture.forEach((s, i) => {
+  cg.innerHTML += `<div class="culture-img"><img src="${s}" alt="Culture ${i+1}" loading="lazy"><div class="culture-img-overlay"></div></div>`;
+});
+
+// ===== BUILD REVIEWS =====
+const revs = [
+  { t: "I've been coming to Healthy Hut for 3 months and I've already lost 8 kgs — without ever feeling like I'm on a diet. The Grilled Chicken Bowl is my absolute favourite!", n: "Arjun Patel", r: "Fitness Enthusiast" },
+  { t: "As a working mom, finding healthy and affordable food felt impossible. Healthy Hut changed that for my family. My kids actually love the Berry Smoothie Bowl!", n: "Sneha Mohanty", r: "Software Engineer & Mom" },
+  { t: "The Millet Khichdi here tastes exactly like my grandmother used to make. It's comfort food that's actually good for you. The ambience is peaceful too.", n: "Rahul Sharma", r: "College Student" },
+  { t: "I recommend Healthy Hut to all my patients who want to eat out without guilt. Their menu is thoughtfully crafted — low oil, high nutrition, great taste.", n: "Dr. Priya Reddy", r: "Nutritionist" },
+  { t: "The Mediterranean Bowl is a revelation. I travel a lot for work and this is the one place I always come back to. Consistent quality every single time.", n: "Vikram Das", r: "Business Consultant" },
+  { t: "I was sceptical about 'healthy restaurants' but Healthy Hut proved me wrong. The portions are generous, prices fair, and the Lentil Curry Bowl is divine.", n: "Ananya Mishra", r: "Graphic Designer" }
+];
+const rt = document.getElementById('reviewsTrack');
+revs.forEach((rv, i) => {
+  rt.innerHTML += `<div class="review-card"><div class="review-stars">★★★★★</div><div class="review-text">"${rv.t}"</div><div class="review-author"><div class="review-avatar"><img src="${IMG.avatars[i]}" alt="${rv.n}" loading="lazy"></div><div><div class="review-name">${rv.n}</div><div class="review-role">${rv.r}</div></div></div></div>`;
+});
+
+// ===== THEME TOGGLE =====
+const toggle = document.getElementById('themeToggle');
+const knob = document.getElementById('toggleKnob');
+const html = document.documentElement;
+try {
+  const saved = localStorage.getItem('hh-theme');
+  if (saved) { html.setAttribute('data-theme', saved); knob.textContent = saved === 'dark' ? '🌙' : '☀️'; }
+} catch(e) {}
+toggle.addEventListener('click', () => {
+  const cur = html.getAttribute('data-theme');
+  const next = cur === 'light' ? 'dark' : 'light';
+  html.setAttribute('data-theme', next);
+  knob.textContent = next === 'dark' ? '🌙' : '☀️';
+  try { localStorage.setItem('hh-theme', next); } catch(e) {}
+});
+toggle.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.click(); }
+});
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== MOBILE =====
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+  const s = hamburger.querySelectorAll('span');
+  if (mobileNav.classList.contains('open')) {
+    s[0].style.transform='rotate(45deg) translate(5px,5px)'; s[1].style.opacity='0'; s[2].style.transform='rotate(-45deg) translate(5px,-5px)';
+  } else { s[0].style.transform=''; s[1].style.opacity=''; s[2].style.transform=''; }
+});
+function closeMobile() {
+  mobileNav.classList.remove('open');
+  const s = hamburger.querySelectorAll('span');
+  s[0].style.transform=''; s[1].style.opacity=''; s[2].style.transform='';
+}
+
+// ===== MENU TABS =====
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-grid').forEach(g => g.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== CAROUSEL =====
+const track = document.getElementById('reviewsTrack');
+const cards = track.querySelectorAll('.review-card');
+const dotsC = document.getElementById('reviewDots');
+let cur = 0, cpv = 3;
+function uCPV() { cpv = window.innerWidth <= 768 ? 1 : window.innerWidth <= 1024 ? 2 : 3; }
+function ts() { return Math.max(1, cards.length - cpv + 1); }
+function bd() {
+  dotsC.innerHTML = '';
+  for (let i = 0; i < ts(); i++) {
+    const d = document.createElement('button');
+    d.className = 'review-dot' + (i === cur ? ' active' : '');
+    d.addEventListener('click', () => go(i));
+    dotsC.appendChild(d);
+  }
+}
+function go(i) {
+  cur = Math.max(0, Math.min(i, ts() - 1));
+  const gap = parseFloat(getComputedStyle(track).gap) || 24;
+  track.style.transform = `translateX(-${cur * (cards[0].offsetWidth + gap)}px)`;
+  dotsC.querySelectorAll('.review-dot').forEach((d, idx) => d.classList.toggle('active', idx === cur));
+}
+document.getElementById('prevBtn').addEventListener('click', () => go(cur - 1));
+document.getElementById('nextBtn').addEventListener('click', () => go(cur + 1));
+uCPV(); bd();
+window.addEventListener('resize', () => { uCPV(); bd(); go(Math.min(cur, ts()-1)); });
+setInterval(() => go((cur + 1) % ts()), 5000);
+
+// ===== SCROLL REVEAL =====
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
